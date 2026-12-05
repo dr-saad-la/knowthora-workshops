@@ -1,0 +1,9 @@
+[project]
+name = "taxi-trip-duration"
+version = "0.1.0"
+description = "Predict NYC taxi trip duration: from raw data to a deployed model"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "polars>=1.0",
+]

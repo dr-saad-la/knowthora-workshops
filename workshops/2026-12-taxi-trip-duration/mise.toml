@@ -1,0 +1,5 @@
+# Tools for this workshop. Run `mise install` once in this folder.
+# Python itself is installed by uv, from the version in .python-version.
+[tools]
+uv = "0.13.13"
+just = "1.59.0"

@@ -24,7 +24,25 @@ Install the tools: **[setup guide](../../setup/install-tools.md)**.
 
 ## Run the project
 
-*The steps are added during the workshop.*
+From this folder (`workshops/2026-12-taxi-trip-duration`):
+
+```bash
+mise install     # installs the pinned versions of uv and just
+just setup       # creates the Python environment and installs the packages
+just data        # downloads January 2025 (about 60 MB) and the zone table
+```
+
+The data goes to a `datasets` folder in your home directory, created automatically:
+
+| System | Folder |
+|---|---|
+| macOS | `/Users/<you>/datasets/nyc-taxi/raw` |
+| Linux | `/home/<you>/datasets/nyc-taxi/raw` |
+| Windows | `C:\Users\<you>\datasets\nyc-taxi\raw` |
+
+Run `just where` to see the folder on your machine. To use another folder, set the `DATASET_DIR` environment variable.
+
+Run `just` to list all the commands.
 
 ---
 

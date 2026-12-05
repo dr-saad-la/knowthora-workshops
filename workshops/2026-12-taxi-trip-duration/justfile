@@ -1,0 +1,20 @@
+# Commands for the workshop. Run `just` to see them all.
+
+# On Windows, run the recipes in PowerShell 7 (no need for a Unix shell)
+set windows-shell := ["pwsh.exe", "-NoLogo", "-Command"]
+
+# List the commands
+default:
+    @just --list
+
+# Create the Python environment and install the packages
+setup:
+    uv sync
+
+# Download one month of taxi trips and the zone table (default: 2025-01)
+data month="2025-01":
+    uv run python scripts/download_data.py --month {{month}}
+
+# Show where the datasets are stored on this machine
+where:
+    uv run python scripts/config.py
