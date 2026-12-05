@@ -34,3 +34,7 @@ clear:
 # Clean one month and save it: prints what each rule removes (default: 2025-01)
 clean month="2025-01":
     uv run python -m taxi_trip_duration.clean --month {{month}}
+
+# The baseline: split by time and score the simple predictions to beat (default: 2025-01)
+baseline month="2025-01":
+    uv run python -m taxi_trip_duration.baseline --month {{month}}

@@ -1,0 +1,33 @@
+{
+  "month": "2025-01",
+  "test_from": "2025-01-22",
+  "train_trips": 2085665,
+  "test_trips": 1130626,
+  "scores": [
+    {
+      "model": "same median for every trip",
+      "mae_min": 7.39
+    },
+    {
+      "model": "median of the zone pair",
+      "mae_min": 3.85
+    }
+  ],
+  "coverage": [
+    {
+      "source": "zone pair",
+      "trips": 1125963,
+      "percent": 99.59
+    },
+    {
+      "source": "pickup zone",
+      "trips": 4661,
+      "percent": 0.41
+    },
+    {
+      "source": "overall",
+      "trips": 2,
+      "percent": 0.0
+    }
+  ]
+}

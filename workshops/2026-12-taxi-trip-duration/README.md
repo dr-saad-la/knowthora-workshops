@@ -50,6 +50,8 @@ Run `just` to list all the commands.
 |---|---|---|
 | Meet the data | `just inspect` | `just notebook 01_meet_the_data` |
 | Clean the data | `just clean` | `just notebook 02_clean_the_data` |
+| Explore | | `just notebook 03_explore` |
+| The baseline | `just baseline` | `just notebook 04_baseline` |
 
 `just notebook` opens JupyterLab. In VS Code, open the `.ipynb` file and choose the kernel
 from this folder's `.venv`.
@@ -59,6 +61,7 @@ from this folder's `.venv`.
 ```
 src/taxi_trip_duration/   the code: one module per step, used by the commands and the notebooks
 notebooks/                Jupyter notebooks: the same steps, with charts and explanations
+results/                  the scores, saved by `just baseline` (and later by the models)
 justfile                  the commands
 mise.toml                 pinned tool versions (uv, just)
 pyproject.toml, uv.lock   the Python packages
