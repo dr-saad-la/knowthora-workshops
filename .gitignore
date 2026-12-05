@@ -2,7 +2,10 @@
 __pycache__/
 *.py[cod]
 .venv/
+
+# Notebooks
 .ipynb_checkpoints/
+__marimo__/
 
 # Data and trained models: downloaded or produced by each project, never committed
 data/
@@ -17,9 +20,21 @@ models/
 mise.local.toml
 .env
 
-# OS and editors
-.DS_Store
-Thumbs.db
+# Neovim / Vim
+*.swp
+*.swo
+*~
+Session.vim
+Sessionx.vim
+.netrwhist
+.nvimlog
+tags
+
+# Other editors
 .vscode/
 .idea/
 
+# OS
+.DS_Store
+._*
+Thumbs.db
