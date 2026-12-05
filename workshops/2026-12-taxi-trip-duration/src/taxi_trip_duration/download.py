@@ -18,7 +18,8 @@ import urllib.request
 from pathlib import Path
 
 import polars as pl
-from config import (
+
+from taxi_trip_duration.config import (
     DEFAULT_MONTH,
     RAW_DIR,
     SOURCE,
@@ -41,7 +42,9 @@ def show_progress(name: str, done: int, total: int, start: float) -> None:
         width = 30
         filled = int(width * done / total)
         bar = "#" * filled + "-" * (width - filled)
-        line = f"  {name}  [{bar}] {done / total:4.0%}  {mb(done)} / {mb(total)}  {mb(int(speed))}/s"
+        line = (
+            f"  {name}  [{bar}] {done / total:4.0%}  {mb(done)} / {mb(total)}  {mb(int(speed))}/s"
+        )
     else:
         line = f"  {name}  {mb(done)}  {mb(int(speed))}/s"
     print("\r" + line, end="", flush=True)
@@ -85,9 +88,7 @@ def download(url: str, dest: Path) -> None:
         ) from None
     except KeyboardInterrupt:
         part.unlink(missing_ok=True)
-        raise SystemExit(
-            "\n  Stopped. Run `just data` again to restart the download."
-        ) from None
+        raise SystemExit("\n  Stopped. Run `just data` again to restart the download.") from None
 
     part.replace(dest)
     print()
@@ -103,9 +104,7 @@ def check(month: str) -> None:
     ).collect()
     zones = pl.read_csv(ZONES_FILE)
 
-    print(
-        f"\n  trips   {summary['trips'][0]:,} rows, {len(trips.collect_schema())} columns"
-    )
+    print(f"\n  trips   {summary['trips'][0]:,} rows, {len(trips.collect_schema())} columns")
     print(f"  pickups {summary['first'][0]}  to  {summary['last'][0]}")
     print(f"  zones   {zones.height} taxi zones")
 
@@ -114,9 +113,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument(
-        "--month", default=DEFAULT_MONTH, help="year and month, e.g. 2025-01"
-    )
+    parser.add_argument("--month", default=DEFAULT_MONTH, help="year and month, e.g. 2025-01")
     month = parser.parse_args().month
 
     if not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", month):

@@ -8,7 +8,7 @@ The datasets stay outside the project, in a "datasets" folder in your home direc
 
 To use another folder, set the DATASET_DIR environment variable.
 
-Run this file to see the folders used on your machine:  just where
+See the folders used on your machine:  just where
 """
 
 from __future__ import annotations
@@ -16,9 +16,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-DATASET_DIR = Path(
-    os.environ.get("DATASET_DIR") or Path.home() / "datasets"
-).expanduser()
+DATASET_DIR = Path(os.environ.get("DATASET_DIR") or Path.home() / "datasets").expanduser()
 TAXI_DIR = DATASET_DIR / "nyc-taxi"
 RAW_DIR = TAXI_DIR / "raw"  # files exactly as downloaded from the TLC
 

@@ -44,6 +44,22 @@ Run `just where` to see the folder on your machine. To use another folder, set t
 
 Run `just` to list all the commands.
 
+## Lecture 1
+
+| Step | Command | Notebook |
+|---|---|---|
+| Meet the data | `just inspect` | `just notebook 01_meet_the_data` |
+
+## Project layout
+
+```
+src/taxi_trip_duration/   the code: one module per step, used by the commands and the notebooks
+notebooks/                marimo notebooks: the same steps, with charts and explanations
+justfile                  the commands
+mise.toml                 pinned tool versions (uv, just)
+pyproject.toml, uv.lock   the Python packages
+```
+
 ---
 
 ## Data

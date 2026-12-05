@@ -13,8 +13,16 @@ setup:
 
 # Download one month of taxi trips and the zone table (default: 2025-01)
 data month="2025-01":
-    uv run python scripts/download_data.py --month {{month}}
+    uv run python -m taxi_trip_duration.download --month {{month}}
 
 # Show where the datasets are stored on this machine
 where:
-    uv run python scripts/config.py
+    uv run python -m taxi_trip_duration.config
+
+# Meet the data: size, columns, missing values, quality problems, durations
+inspect month="2025-01":
+    uv run python -m taxi_trip_duration.inspect_data --month {{month}}
+
+# Open a notebook in marimo (default: 01_meet_the_data)
+notebook name="01_meet_the_data":
+    uv run marimo edit notebooks/{{name}}.py

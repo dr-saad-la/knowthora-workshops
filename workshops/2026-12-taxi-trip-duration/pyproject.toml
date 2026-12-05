@@ -5,5 +5,22 @@ description = "Predict NYC taxi trip duration: from raw data to a deployed model
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
-    "polars>=1.0",
+    "altair>=6.0",
+    "marimo>=0.26",
+    "polars>=2.0",
 ]
+
+[build-system]
+requires = ["uv_build>=0.11,<0.14"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+# marimo shows the last expression of a cell: that is how a notebook displays a value
+"notebooks/*" = ["B018"]
