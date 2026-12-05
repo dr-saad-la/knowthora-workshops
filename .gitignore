@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+
+# Data and trained models: downloaded or produced by each project, never committed
+data/
+models/
+*.parquet
+*.csv
+
+# Tools
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+mise.local.toml
+.env
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
