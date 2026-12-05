@@ -5,7 +5,7 @@
 
 Prints the size, the columns, the missing values, the data-quality problems (how many
 rows each one affects) and the trip durations. Nothing is changed or saved: this step
-only looks. The notebook notebooks/01_meet_the_data.py uses the same functions.
+only looks. The notebook notebooks/01_meet_the_data.ipynb uses the same functions.
 """
 
 from __future__ import annotations
@@ -64,6 +64,26 @@ def missing_values(trips: pl.LazyFrame) -> pl.DataFrame:
         .filter(pl.col("missing") > 0)
         .with_columns(percent=(100 * pl.col("missing") / total).round(3))
         .sort("missing", descending=True)
+    )
+
+
+def missing_together(trips: pl.LazyFrame, columns: list[str]) -> pl.DataFrame:
+    """Rows missing ANY of these columns, and rows missing ALL of them at once."""
+    nulls = [pl.col(c).is_null() for c in columns]
+    return trips.select(
+        any_missing=pl.any_horizontal(nulls).sum(),
+        all_missing=pl.all_horizontal(nulls).sum(),
+    ).collect()
+
+
+def missing_by(trips: pl.LazyFrame, column: str, by: str) -> pl.DataFrame:
+    """For each value of `by`: trips, trips missing `column`, and the share missing."""
+    return (
+        trips.group_by(by)
+        .agg(trips=pl.len(), missing=pl.col(column).is_null().sum())
+        .with_columns(percent=(100 * pl.col("missing") / pl.col("trips")).round(1))
+        .sort(by)
+        .collect()
     )
 
 

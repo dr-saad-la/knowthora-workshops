@@ -23,6 +23,14 @@ where:
 inspect month="2025-01":
     uv run python -m taxi_trip_duration.inspect_data --month {{month}}
 
-# Open a notebook in marimo (default: 01_meet_the_data)
+# Open a notebook in JupyterLab (default: 01_meet_the_data)
 notebook name="01_meet_the_data":
-    uv run marimo edit notebooks/{{name}}.py
+    uv run jupyter lab notebooks/{{name}}.ipynb
+
+# Remove the outputs from all notebooks (run before committing)
+clear:
+    uv run jupyter nbconvert --clear-output --inplace notebooks/*.ipynb
+
+# Clean one month and save it: prints what each rule removes (default: 2025-01)
+clean month="2025-01":
+    uv run python -m taxi_trip_duration.clean --month {{month}}

@@ -49,12 +49,16 @@ Run `just` to list all the commands.
 | Step | Command | Notebook |
 |---|---|---|
 | Meet the data | `just inspect` | `just notebook 01_meet_the_data` |
+| Clean the data | `just clean` | `just notebook 02_clean_the_data` |
+
+`just notebook` opens JupyterLab. In VS Code, open the `.ipynb` file and choose the kernel
+from this folder's `.venv`.
 
 ## Project layout
 
 ```
 src/taxi_trip_duration/   the code: one module per step, used by the commands and the notebooks
-notebooks/                marimo notebooks: the same steps, with charts and explanations
+notebooks/                Jupyter notebooks: the same steps, with charts and explanations
 justfile                  the commands
 mise.toml                 pinned tool versions (uv, just)
 pyproject.toml, uv.lock   the Python packages

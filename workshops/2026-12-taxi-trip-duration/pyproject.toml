@@ -6,7 +6,8 @@ readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "altair>=6.0",
-    "marimo>=0.26",
+    "ipykernel>=7.0",
+    "jupyterlab>=4.4",
     "polars>=2.0",
 ]
 
@@ -22,5 +23,5 @@ src = ["src"]
 select = ["E", "F", "I", "B", "UP"]
 
 [tool.ruff.lint.per-file-ignores]
-# marimo shows the last expression of a cell: that is how a notebook displays a value
-"notebooks/*" = ["B018"]
+# A notebook shows the last expression of a cell: that is how it displays a value
+"notebooks/*" = ["B018", "E501"]  # E501: long lines of text in the markdown cells
