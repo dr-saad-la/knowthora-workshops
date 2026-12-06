@@ -53,6 +53,16 @@ Run `just` to list all the commands.
 | Explore | | `just notebook 03_explore` |
 | The baseline | `just baseline` | `just notebook 04_baseline` |
 
+## Lecture 2
+
+| Step | Command | Notebook |
+|---|---|---|
+| Features and the leakage trap | `just leakage` | `just notebook 05_features_and_leakage` |
+| Beat the baseline | `just train` | `just notebook 06_beat_the_baseline` |
+
+`just train` uses a random sample of 500,000 training trips. To train on more:
+`just train 2025-01 1000000`.
+
 `just notebook` opens JupyterLab. In VS Code, open the `.ipynb` file and choose the kernel
 from this folder's `.venv`.
 
@@ -61,7 +71,8 @@ from this folder's `.venv`.
 ```
 src/taxi_trip_duration/   the code: one module per step, used by the commands and the notebooks
 notebooks/                Jupyter notebooks: the same steps, with charts and explanations
-results/                  the scores, saved by `just baseline` (and later by the models)
+results/                  the scores, saved by `just baseline` and `just train` (committed)
+models/                   the best model, saved by `just train` (not committed: too big)
 justfile                  the commands
 mise.toml                 pinned tool versions (uv, just)
 pyproject.toml, uv.lock   the Python packages

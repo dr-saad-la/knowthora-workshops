@@ -1,0 +1,55 @@
+{
+  "month": "2025-01",
+  "train_trips": 500000,
+  "test_trips": 1130626,
+  "features": [
+    "PULocationID",
+    "DOLocationID",
+    "hour",
+    "weekday",
+    "est_distance",
+    "is_weekend",
+    "is_airport"
+  ],
+  "baseline_mae_min": 3.85,
+  "scores": [
+    {
+      "model": "lightgbm",
+      "mae_min": 3.3,
+      "fit_s": 16.3,
+      "predict_s": 1.8
+    },
+    {
+      "model": "xgboost",
+      "mae_min": 3.33,
+      "fit_s": 4.3,
+      "predict_s": 1.2
+    },
+    {
+      "model": "random forest",
+      "mae_min": 3.42,
+      "fit_s": 2.4,
+      "predict_s": 0.9
+    },
+    {
+      "model": "baseline: zone-pair median",
+      "mae_min": 3.85,
+      "fit_s": null,
+      "predict_s": null
+    },
+    {
+      "model": "linear regression",
+      "mae_min": 4.99,
+      "fit_s": 2.5,
+      "predict_s": 0.3
+    }
+  ],
+  "best": "lightgbm",
+  "versions": {
+    "polars": "2.2.0",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "numpy": "2.5.5"
+  }
+}

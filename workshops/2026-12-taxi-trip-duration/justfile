@@ -38,3 +38,11 @@ clean month="2025-01":
 # The baseline: split by time and score the simple predictions to beat (default: 2025-01)
 baseline month="2025-01":
     uv run python -m taxi_trip_duration.baseline --month {{month}}
+
+# Lecture 2: train the four models and compare them with the baseline
+train month="2025-01" sample="500000":
+    uv run python -m taxi_trip_duration.train --month {{month}} --sample {{sample}}
+
+# Lecture 2: the leakage demo, a "perfect" model that cheats
+leakage month="2025-01" sample="500000":
+    uv run python -m taxi_trip_duration.leakage --month {{month}} --sample {{sample}}

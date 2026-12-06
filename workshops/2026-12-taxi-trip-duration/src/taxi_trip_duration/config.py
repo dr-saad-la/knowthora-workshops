@@ -27,6 +27,11 @@ BASE_URL = "https://d37ci6vzurychx.cloudfront.net"
 
 DEFAULT_MONTH = "2025-01"
 
+# Small outputs of the project live in the project folder (results are committed, models are not)
+PROJECT_DIR = Path(__file__).resolve().parents[2]
+RESULTS_DIR = PROJECT_DIR / "results"
+MODELS_DIR = PROJECT_DIR / "models"
+
 ZONES_FILE = RAW_DIR / "taxi_zone_lookup.csv"
 ZONES_URL = f"{BASE_URL}/misc/taxi_zone_lookup.csv"
 

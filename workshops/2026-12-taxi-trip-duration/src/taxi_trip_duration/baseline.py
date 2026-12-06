@@ -19,15 +19,13 @@ from __future__ import annotations
 
 import argparse
 import json
-from pathlib import Path
 
 import polars as pl
 
-from taxi_trip_duration.config import DEFAULT_MONTH
+from taxi_trip_duration.config import DEFAULT_MONTH, RESULTS_DIR
 from taxi_trip_duration.data import load_clean, split_date, time_split
 from taxi_trip_duration.inspect_data import PICKUP
 
-RESULTS_DIR = Path(__file__).resolve().parents[2] / "results"  # the project folder
 PAIR = ["PULocationID", "DOLocationID"]
 
 
