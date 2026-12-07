@@ -88,5 +88,6 @@ space month="2025-01":
     uv run --group app --group publish python -m taxi_trip_duration.publish --month {{month}} --build-only
 
 # Lecture 2: build the Space and publish it to YOUR Hugging Face account
+[no-exit-message]
 publish month="2025-01":
     uv run --group app --group publish python -m taxi_trip_duration.publish --month {{month}}
