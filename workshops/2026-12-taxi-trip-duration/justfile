@@ -11,6 +11,22 @@ default:
 setup:
     uv sync
 
+# Add one package to the project: just add polars, or just add "numpy>=2"
+add package:
+    uv add {{quote(package)}}
+
+# Add one package to a dependency group: just add-group app "gradio>=6"
+add-group group package:
+    uv add --group {{group}} {{quote(package)}}
+
+# Remove one package from the project: just remove polars
+remove package:
+    uv remove {{quote(package)}}
+
+# Remove one package from a dependency group: just remove-group app gradio
+remove-group group package:
+    uv remove --group {{group}} {{quote(package)}}
+
 # Download one month of taxi trips and the zone table (default: 2025-01)
 data month="2025-01":
     uv run python -m taxi_trip_duration.download --month {{month}}

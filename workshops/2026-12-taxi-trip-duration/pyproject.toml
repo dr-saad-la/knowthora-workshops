@@ -29,3 +29,8 @@ select = ["E", "F", "I", "B", "UP"]
 [tool.ruff.lint.per-file-ignores]
 # A notebook shows the last expression of a cell: that is how it displays a value
 "notebooks/*" = ["B018", "E501"]  # E501: long lines of text in the markdown cells
+
+[dependency-groups]
+app = [
+    "gradio>=6",
+]
