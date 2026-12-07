@@ -1,6 +1,7 @@
 """The taxi trip duration app: pick two zones, a day and an hour, get the duration.
 
     just app          # opens on http://127.0.0.1:7860
+    just share        # same, plus a temporary public link (*.gradio.live) to your laptop
 
 The same file runs in two places:
   * in the project, it uses the model saved by `just tune` and the downloaded zone table;
@@ -10,6 +11,7 @@ The same file runs in two places:
 
 from __future__ import annotations
 
+import argparse
 from pathlib import Path
 
 import gradio as gr
@@ -104,4 +106,13 @@ with gr.Blocks(title="NYC taxi trip duration") as demo:
     button.click(estimate, inputs=inputs, outputs=answer)
 
 if __name__ == "__main__":
-    demo.launch()
+    parser = argparse.ArgumentParser(description="The taxi trip duration app (Gradio).")
+    parser.add_argument(
+        "--share",
+        action="store_true",
+        help="also create a temporary public link to this laptop (expires after about 72 h)",
+    )
+    args = parser.parse_args()
+    # share=True opens a tunnel from a public *.gradio.live address to the app running here:
+    # the model still runs on this laptop, and the link works only while the app runs.
+    demo.launch(share=args.share)

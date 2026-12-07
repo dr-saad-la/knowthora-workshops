@@ -71,6 +71,10 @@ tune month="2025-01" sample="500000":
 app:
     uv run --group app python app/app.py
 
+# Lecture 2: the Gradio app plus a temporary public link to your laptop (*.gradio.live)
+share:
+    uv run --group app python app/app.py --share
+
 # Lecture 2: the same app written with Streamlit, on http://localhost:8501
 streamlit:
     uv run --group app streamlit run app/streamlit_app.py
