@@ -70,19 +70,24 @@ def xgboost() -> TransformedTargetRegressor:
     )
 
 
-def lightgbm() -> TransformedTargetRegressor:
-    """Gradient boosting too, with leaf-wise trees: often faster on large data."""
+# The settings `just train` uses for LightGBM. `just tune` tries others.
+LIGHTGBM_SETTINGS = {"n_estimators": 500, "learning_rate": 0.1, "num_leaves": 127}
+
+
+def lightgbm(**settings) -> TransformedTargetRegressor:
+    """Gradient boosting too, with leaf-wise trees: often faster on large data.
+
+    Called with no arguments, it uses LIGHTGBM_SETTINGS. Any setting passed replaces the
+    default one, e.g. lightgbm(num_leaves=255, learning_rate=0.05).
+    """
     return in_minutes(
         LGBMRegressor(
-            n_estimators=500,
-            learning_rate=0.1,
-            num_leaves=127,
+            **{**LIGHTGBM_SETTINGS, **settings},
             n_jobs=-1,
             random_state=SEED,
             verbose=-1,
         )
     )
-
 
 # Extra arguments some models need at fit time: LightGBM takes its categorical columns there
 FIT_PARAMS = {"lightgbm": {"categorical_feature": ZONE_IDX}}

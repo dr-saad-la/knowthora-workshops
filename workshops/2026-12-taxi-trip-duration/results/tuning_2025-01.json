@@ -1,0 +1,55 @@
+{
+  "month": "2025-01",
+  "fit_trips": 500000,
+  "validation_trips": 765651,
+  "candidates": [
+    {
+      "num_leaves": 127,
+      "learning_rate": 0.05,
+      "trees": 218,
+      "validation_mae": 3.287
+    },
+    {
+      "num_leaves": 127,
+      "learning_rate": 0.1,
+      "trees": 133,
+      "validation_mae": 3.288
+    },
+    {
+      "num_leaves": 255,
+      "learning_rate": 0.05,
+      "trees": 115,
+      "validation_mae": 3.29
+    },
+    {
+      "num_leaves": 255,
+      "learning_rate": 0.1,
+      "trees": 60,
+      "validation_mae": 3.291
+    },
+    {
+      "num_leaves": 63,
+      "learning_rate": 0.05,
+      "trees": 417,
+      "validation_mae": 3.292
+    },
+    {
+      "num_leaves": 63,
+      "learning_rate": 0.1,
+      "trees": 246,
+      "validation_mae": 3.292
+    }
+  ],
+  "chosen": {
+    "num_leaves": 127,
+    "learning_rate": 0.05,
+    "n_estimators": 218
+  },
+  "default": {
+    "n_estimators": 500,
+    "learning_rate": 0.1,
+    "num_leaves": 127
+  },
+  "test_mae_default": 3.3,
+  "test_mae_tuned": 3.3
+}

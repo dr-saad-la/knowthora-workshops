@@ -46,3 +46,7 @@ train month="2025-01" sample="500000":
 # Lecture 2: the leakage demo, a "perfect" model that cheats
 leakage month="2025-01" sample="500000":
     uv run python -m taxi_trip_duration.leakage --month {{month}} --sample {{sample}}
+
+# Lecture 2: tune LightGBM on a validation week, then score it once on the test days
+tune month="2025-01" sample="500000":
+    uv run python -m taxi_trip_duration.tune --month {{month}} --sample {{sample}}

@@ -16,6 +16,9 @@ from taxi_trip_duration.inspect_data import PICKUP, month_bounds
 # sees the past, exactly as it will in real use.
 TEST_FROM_DAY = 22
 
+# For tuning only: the training weeks are split once more. Each setting learns from the
+# first two weeks and is compared on the third. The test days are never used to choose.
+VALID_FROM_DAY = 15
 
 def load_clean(month: str) -> pl.LazyFrame:
     """The clean trips of one month, written by `just clean`."""
@@ -42,3 +45,10 @@ def time_split(trips: pl.LazyFrame, month: str) -> tuple[pl.LazyFrame, pl.LazyFr
     """Train: pickups before the split date. Test: pickups from the split date on."""
     cut = split_date(month)
     return trips.filter(pl.col(PICKUP) < cut), trips.filter(pl.col(PICKUP) >= cut)
+
+
+def validation_split(train: pl.LazyFrame, month: str) -> tuple[pl.LazyFrame, pl.LazyFrame]:
+    """Split the TRAINING trips: fit before the validation date, validate from it on."""
+    start, _ = month_bounds(month)
+    cut = start.replace(day=VALID_FROM_DAY)
+    return train.filter(pl.col(PICKUP) < cut), train.filter(pl.col(PICKUP) >= cut)

@@ -85,10 +85,13 @@ def compare(data: dict, names: list[str] | None = None) -> tuple[pl.DataFrame, d
     return pl.DataFrame(rows).sort("mae_min"), fitted
 
 
-def save_best(name: str, model, data: dict, score: float) -> str:
-    """Save the best model with everything needed to use it: features and distance tables."""
+def save_best(name: str, model, data: dict, score: float, stem: str = "best") -> str:
+    """Save a model with everything needed to use it: features and distance tables.
+
+    Written to models/<stem>_<month>.joblib: "best" for `just train`, "tuned" for `just tune`.
+    """
     MODELS_DIR.mkdir(exist_ok=True)
-    path = MODELS_DIR / f"best_{data['month']}.joblib"
+    path = MODELS_DIR / f"{stem}_{data['month']}.joblib"
     joblib.dump(
         {
             "name": name,
@@ -103,7 +106,6 @@ def save_best(name: str, model, data: dict, score: float) -> str:
         compress=3,
     )
     return str(path)
-
 
 def versions() -> dict[str, str]:
     packages = ["polars", "scikit-learn", "xgboost", "lightgbm", "numpy"]
