@@ -66,3 +66,7 @@ leakage month="2025-01" sample="500000":
 # Lecture 2: tune LightGBM on a validation week, then score it once on the test days
 tune month="2025-01" sample="500000":
     uv run python -m taxi_trip_duration.tune --month {{month}} --sample {{sample}}
+
+# Lecture 2: run the app on http://127.0.0.1:7860 (uses the model saved by `just tune`)
+app:
+    uv run --group app python app/app.py
