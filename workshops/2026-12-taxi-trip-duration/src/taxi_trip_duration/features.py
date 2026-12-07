@@ -65,28 +65,3 @@ def add_features(trips: pl.LazyFrame, tables: dict) -> pl.LazyFrame:
 def to_xy(trips: pl.DataFrame, columns: list[str]) -> tuple[np.ndarray, np.ndarray]:
     """The feature matrix X and the target y, as the models expect them."""
     return trips.select(columns).to_numpy().astype(np.float64), trips[TARGET].to_numpy()
-
-
-def features_for(pickup: int, dropoff: int, hour: int, weekday: int, tables: dict) -> np.ndarray:
-    """The features of ONE trip, before it starts: what the app sends to the model."""
-    pair = tables["pair"].filter(
-        (pl.col("PULocationID") == pickup) & (pl.col("DOLocationID") == dropoff)
-    )
-    by_pickup = tables["pickup"].filter(pl.col("PULocationID") == pickup)
-    if pair.height:
-        distance = pair["pair_miles"][0]
-    elif by_pickup.height:
-        distance = by_pickup["pickup_miles"][0]
-    else:
-        distance = tables["overall"]
-    airport = int(pickup in AIRPORT_ZONES or dropoff in AIRPORT_ZONES)
-    row = {
-        "PULocationID": pickup,
-        "DOLocationID": dropoff,
-        "hour": hour,
-        "weekday": weekday,
-        "est_distance": distance,
-        "is_weekend": int(weekday >= 6),
-        "is_airport": airport,
-    }
-    return np.array([[row[c] for c in FEATURES]], dtype=np.float64)
