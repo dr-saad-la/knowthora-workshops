@@ -38,3 +38,7 @@ tags
 .DS_Store
 ._*
 Thumbs.db
+
+# App frameworks and build outputs
+.gradio/
+build/
