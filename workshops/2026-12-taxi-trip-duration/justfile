@@ -70,3 +70,19 @@ tune month="2025-01" sample="500000":
 # Lecture 2: run the app on http://127.0.0.1:7860 (uses the model saved by `just tune`)
 app:
     uv run --group app python app/app.py
+
+# Lecture 2: the same app written with Streamlit, on http://localhost:8501
+streamlit:
+    uv run --group app streamlit run app/streamlit_app.py
+
+# Lecture 2: log in to Hugging Face once (paste a token that can Write)
+login:
+    uv run --group publish hf auth login
+
+# Lecture 2: build the Hugging Face Space folder (build/space), without uploading
+space month="2025-01":
+    uv run --group app --group publish python -m taxi_trip_duration.publish --month {{month}} --build-only
+
+# Lecture 2: build the Space and publish it to YOUR Hugging Face account
+publish month="2025-01":
+    uv run --group app --group publish python -m taxi_trip_duration.publish --month {{month}}
