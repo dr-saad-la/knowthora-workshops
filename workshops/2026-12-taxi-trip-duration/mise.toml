@@ -3,3 +3,8 @@
 [tools]
 uv = "0.13.13"
 just = "1.59.0"
+
+[settings]
+# Use the project's .venv (created by uv) whenever you are in this folder:
+# typing `python`, `ipython` or `jupyter` then runs the project's versions.
+python.uv_venv_auto = "source"

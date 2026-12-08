@@ -36,6 +36,7 @@ app = [
     "streamlit>=1.68.0",
 ]
 dev = [
+    "ipython>=9.19.1",
     "watchdog>=7.1.1",
 ]
 publish = [

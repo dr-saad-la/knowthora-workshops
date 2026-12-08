@@ -2562,6 +2562,7 @@ app = [
     { name = "streamlit" },
 ]
 dev = [
+    { name = "ipython" },
     { name = "watchdog" },
 ]
 publish = [
@@ -2585,7 +2586,10 @@ app = [
     { name = "gradio", specifier = ">=6" },
     { name = "streamlit", specifier = ">=1.68.0" },
 ]
-dev = [{ name = "watchdog", specifier = ">=7.1.1" }]
+dev = [
+    { name = "ipython", specifier = ">=9.19.1" },
+    { name = "watchdog", specifier = ">=7.1.1" },
+]
 publish = [{ name = "huggingface-hub", specifier = ">=2.6.0" }]
 
 [[package]]
