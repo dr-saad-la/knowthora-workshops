@@ -1,64 +1,66 @@
 import marimo
 
 __generated_with = "0.26.1"
-app = marimo.App(width="medium")
+app = marimo.App()
 
 
 @app.cell
 def _():
-    import altair as alt
     import marimo as mo
-    import polars as pl
 
-    from taxi_trip_duration import inspect_data as ins
-    from taxi_trip_duration.config import SOURCE, SOURCE_URL
-
-
-    return SOURCE, SOURCE_URL, alt, ins, mo, pl
+    return (mo,)
 
 
 @app.cell(hide_code=True)
-def _(SOURCE, SOURCE_URL, mo):
-    mo.md(f"""
+def _(mo):
+    mo.md(r"""
     # 01 · Meet the data
 
     One month of New York City yellow taxi trips, exactly as published.
     We **look** before we clean: nothing is changed or saved in this notebook.
 
-    Source: [{SOURCE}]({SOURCE_URL})
+    Source: [NYC Taxi & Limousine Commission (TLC), Yellow Taxi Trip Records](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page)
 
     The same numbers come out of the command line: `just inspect`
     """)
 
 
 @app.cell
+def _():
+    import altair as alt
+    import polars as pl
+
+    from taxi_trip_duration import inspect_data as ins
+
+    return alt, ins, pl
+
+
+@app.cell(hide_code=True)
 def _(mo):
-    month = mo.ui.text(value="2025-01", label="Month")
-    month
-    return (month,)
-
-
-@app.cell
-def _(ins, month):
-    trips = ins.load_trips(month.value)
-    overview = ins.overview(trips)
-    overview
-    return overview, trips
-
-
-@app.cell
-def _(mo, overview):
-    _o = overview.row(0, named=True)
-    mo.md(f"""
-    **{_o["rows"]:,} trips** and **{_o["columns"]} columns**.
-    The pickups run from **{_o["first_pickup"]}** to **{_o["last_pickup"]}**:
-    is that really one month?
+    mo.md(r"""
+    Change the month to look at another downloaded month (`just data 2025-02` first).
     """)
 
 
 @app.cell
+def _(ins):
+    MONTH = "2025-01"
+
+    trips = ins.load_trips(MONTH)
+    ins.overview(trips)
+    return MONTH, trips
+
+
+@app.cell(hide_code=True)
 def _(mo):
-    mo.md("""
+    mo.md(r"""
+    Look at `first_pickup` and `last_pickup`: is that really one month?
+    """)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
     ## The first rows
     """)
 
@@ -68,9 +70,9 @@ def _(trips):
     trips.drop("duration_min").head(10).collect()
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
-    mo.md("""
+    mo.md(r"""
     ## The columns
     """)
 
@@ -80,9 +82,9 @@ def _(ins, trips):
     ins.schema(trips)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
-    mo.md("""
+    mo.md(r"""
     ## Missing values
     """)
 
@@ -94,9 +96,9 @@ def _(ins, trips):
     return (missing,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
-    mo.md("""
+    mo.md(r"""
     Several columns have **exactly the same number** of missing values.
     Same rows, or a coincidence? Let's check instead of guessing.
     """)
@@ -104,15 +106,14 @@ def _(mo):
 
 @app.cell
 def _(ins, missing, trips):
-    _cols = missing["column"].to_list()
-    ins.missing_together(trips, _cols)
+    ins.missing_together(trips, missing["column"].to_list())
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
-    mo.md("""
+    mo.md(r"""
     If `all_missing` equals `any_missing`, the **same trips** miss all these columns at once:
-    one cause, not several problems. Which taxi company (VendorID) do they come from?
+    one cause, not several problems. Which taxi company (`VendorID`) do they come from?
     """)
 
 
@@ -121,9 +122,9 @@ def _(ins, trips):
     ins.missing_by(trips, "passenger_count", by="VendorID")
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
-    mo.md("""
+    mo.md(r"""
     ## Data-quality problems
 
     How many rows each problem affects. A row can have several problems,
@@ -132,15 +133,15 @@ def _(mo):
 
 
 @app.cell
-def _(ins, month, trips):
-    quality = ins.quality_report(trips, month.value)
+def _(MONTH, ins, trips):
+    quality = ins.quality_report(trips, MONTH)
     quality
     return (quality,)
 
 
 @app.cell
-def _(alt, mo, pl, quality):
-    mo.ui.altair_chart(
+def _(alt, pl, quality):
+    (
         alt.Chart(quality.filter(pl.col("problem") != "at least one problem"))
         .mark_bar()
         .encode(
@@ -152,9 +153,9 @@ def _(alt, mo, pl, quality):
     )
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
-    mo.md("""
+    mo.md(r"""
     ## Trip duration, the target we will predict
 
     Duration = drop-off time − pickup time, in minutes.
@@ -167,26 +168,28 @@ def _(ins, trips):
     ins.duration_summary(trips)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
-    max_minutes = mo.ui.slider(30, 300, value=120, step=10, label="Show durations up to (minutes)")
-    max_minutes
-    return (max_minutes,)
+    mo.md(r"""
+    Change `MAX_MINUTES` to zoom in or out.
+    """)
 
 
 @app.cell
-def _(alt, max_minutes, mo, pl, trips):
+def _(alt, pl, trips):
+    MAX_MINUTES = 120
+
     # Count the trips in 2-minute bins with Polars, then chart only the counts:
     # a chart of millions of points would freeze the browser.
-    _bins = (
-        trips.filter(pl.col("duration_min").is_between(0, max_minutes.value, closed="left"))
+    bins = (
+        trips.filter(pl.col("duration_min").is_between(0, MAX_MINUTES, closed="left"))
         .group_by(minutes=(pl.col("duration_min") // 2 * 2))
         .agg(trips=pl.len())
         .sort("minutes")
         .collect()
     )
-    mo.ui.altair_chart(
-        alt.Chart(_bins)
+    (
+        alt.Chart(bins)
         .mark_bar()
         .encode(
             x=alt.X("minutes:Q", bin="binned", title="Trip duration (minutes)"),
@@ -195,29 +198,29 @@ def _(alt, max_minutes, mo, pl, trips):
             tooltip=["minutes:Q", alt.Tooltip("trips:Q", format=",")],
         )
         .transform_calculate(minutes_end="datum.minutes + 2")
-        .properties(title=f"Trip duration, 0 to {max_minutes.value} minutes", width=620)
+        .properties(title=f"Trip duration, 0 to {MAX_MINUTES} minutes", width=620)
     )
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
-    mo.md("""
+    mo.md(r"""
     ## Trips per day
     """)
 
 
 @app.cell
-def _(alt, ins, mo, month, pl, trips):
-    _start, _end = ins.month_bounds(month.value)
-    _per_day = (
-        trips.filter(pl.col(ins.PICKUP).is_between(_start, _end, closed="left"))
+def _(MONTH, alt, ins, pl, trips):
+    start, end = ins.month_bounds(MONTH)
+    per_day = (
+        trips.filter(pl.col(ins.PICKUP).is_between(start, end, closed="left"))
         .group_by(day=pl.col(ins.PICKUP).dt.date())
         .agg(trips=pl.len())
         .sort("day")
         .collect()
     )
-    mo.ui.altair_chart(
-        alt.Chart(_per_day)
+    (
+        alt.Chart(per_day)
         .mark_line(point=True)
         .encode(
             x=alt.X("day:T", title=None),
@@ -228,9 +231,9 @@ def _(alt, ins, mo, month, pl, trips):
     )
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
-    mo.md("""
+    mo.md(r"""
     ## What we learned (January 2025)
 
     - **3,475,226 trips**, but 22 of them start in **another month** (31 December, 1 February).

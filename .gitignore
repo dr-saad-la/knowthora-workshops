@@ -6,6 +6,7 @@ __pycache__/
 # Notebooks
 .ipynb_checkpoints/
 __marimo__/
+**/marimo/layouts/
 
 # Data and trained models: downloaded or produced by each project, never committed
 data/

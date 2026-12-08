@@ -43,6 +43,17 @@ inspect month="2025-01":
 notebook name="01_meet_the_data":
     uv run jupyter lab notebooks/{{name}}.ipynb
 
+# Notebooks: regenerate the marimo version of every Jupyter notebook (notebooks/marimo/)
+marimo-convert: (_marimo-convert "01_meet_the_data") (_marimo-convert "02_clean_the_data") (_marimo-convert "03_explore") (_marimo-convert "04_baseline") (_marimo-convert "05_features_and_leakage") (_marimo-convert "06_beat_the_baseline")
+
+# Notebooks: open a notebook in marimo, freshly converted from its Jupyter version
+marimo name="01_meet_the_data": (_marimo-convert name)
+    uv run marimo edit notebooks/marimo/{{name}}.py
+
+# Convert one Jupyter notebook to marimo (the Jupyter version is the source)
+_marimo-convert name:
+    uv run marimo convert notebooks/{{name}}.ipynb -o notebooks/marimo/{{name}}.py
+
 # Remove the outputs from all notebooks (run before committing)
 clear:
     uv run jupyter nbconvert --clear-output --inplace notebooks/*.ipynb
