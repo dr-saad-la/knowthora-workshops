@@ -5,6 +5,10 @@
 
 Log in once first:  uv run --group publish hf auth login   (with a token that can Write)
 
+Hosting a Gradio Space needs a Hugging Face PRO account: on a free account, Hugging Face
+refuses to create the Space (error 402, Payment Required). Without PRO, use `just share`
+instead: a temporary public link to the app running on your laptop.
+
 The Space receives exactly what the app needs to run, nothing else:
 
     app.py                          the same file as app/app.py
@@ -24,7 +28,7 @@ from importlib.metadata import version
 
 import joblib
 from huggingface_hub import HfApi
-from huggingface_hub.errors import LocalTokenNotFoundError
+from huggingface_hub.errors import HfHubHTTPError, LocalTokenNotFoundError
 
 from taxi_trip_duration.config import DEFAULT_MONTH, MODELS_DIR, PROJECT_DIR, ZONES_FILE
 
@@ -105,7 +109,17 @@ def upload(month: str, saved: dict, space_name: str) -> str:
         ) from None
 
     repo_id = f"{user}/{space_name}"
-    api.create_repo(repo_id, repo_type="space", space_sdk="gradio", exist_ok=True)
+    try:
+        api.create_repo(repo_id, repo_type="space", space_sdk="gradio", exist_ok=True)
+    except HfHubHTTPError as error:
+        if error.response.status_code != 402:  # 402 = Payment Required
+            raise
+        raise SystemExit(
+            "Hugging Face requires a PRO subscription to host Gradio Spaces.\n"
+            "Without one, share the app from your laptop instead:\n"
+            "    just share\n"
+            "or subscribe at https://huggingface.co/pro and run `just publish` again."
+        ) from None
     api.upload_folder(
         repo_id=repo_id,
         repo_type="space",
@@ -113,7 +127,6 @@ def upload(month: str, saved: dict, space_name: str) -> str:
         commit_message=f"Publish the {month} model (MAE {saved['mae_min']} min)",
     )
     return f"https://huggingface.co/spaces/{repo_id}"
-
 
 def main() -> None:
     parser = argparse.ArgumentParser(
